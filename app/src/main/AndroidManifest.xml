@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    package="com.frpboy.sai">
+    package="com.frpboy.sat">
 
 
     <uses-sdk tools:overrideLibrary="rikka.shizuku.provider, rikka.shizuku.api, rikka.shizuku.shared, rikka.shizuku.aidl" />
@@ -296,7 +296,7 @@
             </intent-filter>
         </activity>
 
-        <service android:name=".installer.rootless.RootlessSAIPIService" />
+        <service android:name=".installer.rootless.RootlessSATPIService" />
 
         <activity android:name=".ui.activities.PreferencesActivity" />
         <activity android:name=".ui.activities.AboutActivity" />

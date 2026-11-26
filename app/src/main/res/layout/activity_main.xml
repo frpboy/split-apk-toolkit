@@ -16,7 +16,7 @@
 
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/bottomnav_main"
-        style="@style/SAIBottomNavigationView"
+        style="@style/SATBottomNavigationView"
         android:layout_alignParentBottom="true"
         app:menu="@menu/bottom_navigation" />
 

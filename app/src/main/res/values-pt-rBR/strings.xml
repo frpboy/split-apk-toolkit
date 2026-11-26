@@ -314,13 +314,13 @@
     <string name="installerx_notice_huge_app">This app is huge (&gt;150MB). With huge apps there\'s a chance (the bigger the app size, the higher) that installation will hang but app will still take up storage space that you won\'t be able to reclaim without using root or doing factory reset</string>
     <string name="installerx_android_uri_host_file_too_big">O arquivo é muito grande para copiar e seu sistema não suporta a leitura de arquivos SAF sem copiar</string>
     <string name="installerx_thank_you_scoped_storage_very_cool">No Android 11 e no Split APK Toolkit requer permissão de armazenamento para ler diretamente os arquivos selecionados através do selecionador de arquivos devido ao escopo de implementação do armazenamento fazendo 0 sentido. Você pode recusar a permissão de armazenamento, mas então o Split APK Toolkit terá de copiar os arquivos selecionados para analisá-los, o Split APK Toolkit não copiará e analisará arquivos grandes.</string>
-    <string name="theme_sai">Split APK Toolkit</string>
+    <string name="theme_sat">Split APK Toolkit</string>
     <string name="theme_ruby">Ruby</string>
     <string name="theme_rena">Rena</string>
     <string name="theme_ukrrooter">Ukrrooter</string>
     <string name="theme_amoled">Amoled</string>
     <string name="theme_pixel">Pixel</string>
-    <string name="theme_sai_fdroid">Split APK Toolkit (F-Droid)</string>
+    <string name="theme_sat_fdroid">Split APK Toolkit (F-Droid)</string>
     <string name="theme_dark">Escuro</string>
     <string name="theme_gold">Ouro</string>
     <string name="theme_rena_light">Rena Claro</string>

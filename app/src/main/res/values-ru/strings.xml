@@ -314,13 +314,13 @@
     <string name="installerx_notice_huge_app">Это приложение огромное (&gt;150MB). С огромными приложениями есть шанс (чем больше размер приложения, тем выше), что установка зависнет, но приложение всё займет место в памяти, которое вы не сможете освободить без использования root-доступа или сброса до заводских настроек</string>
     <string name="installerx_android_uri_host_file_too_big">Файл слишком большой для копирования, и ваша система не поддерживает чтение SAF файлов без копирования</string>
     <string name="installerx_thank_you_scoped_storage_very_cool">На Android 11 и выше, Split APK Toolkit требуется разрешение на доступ к хранилищу для прямого чтения файлов, выбранных с помощью системного выбора файлов из-за реализации функции Scoped Storage в Android. Вы можете отклонить этот запрос разрешения, но тогда Split APK Toolkit придется копировать выбранные файлы для их анализа, Split APK Toolkit не будет копировать и анализировать большие файлы.</string>
-    <string name="theme_sai">Split APK Toolkit</string>
+    <string name="theme_sat">Split APK Toolkit</string>
     <string name="theme_ruby">Ruby</string>
     <string name="theme_rena">Rena</string>
     <string name="theme_ukrrooter">Ukrrooter</string>
     <string name="theme_amoled">Омлет (Amoled)</string>
     <string name="theme_pixel">Pixel</string>
-    <string name="theme_sai_fdroid">Split APK Toolkit (F-Droid)</string>
+    <string name="theme_sat_fdroid">Split APK Toolkit (F-Droid)</string>
     <string name="theme_dark">Тёмная</string>
     <string name="theme_gold">Gold</string>
     <string name="theme_rena_light">Rena Light</string>

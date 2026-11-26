@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.frpboy.sai.view.ViewSwitcherLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<com.frpboy.sat.view.ViewSwitcherLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/container_dialog_installerx"
     android:layout_width="match_parent"
@@ -27,14 +27,14 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/button_installerx_fp_internal"
-            style="@style/SAIMaterialButton"
+            style="@style/SATMaterialButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/filepicker_internal" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/button_installerx_fp_saf"
-            style="@style/SAIMaterialButton"
+            style="@style/SATMaterialButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/filepicker_saf" />
@@ -124,4 +124,4 @@
             android:text="@string/installerx_dialog_error" />
     </LinearLayout>
 
-</com.frpboy.sai.view.ViewSwitcherLayout>
+</com.frpboy.sat.view.ViewSwitcherLayout>

@@ -314,13 +314,13 @@
     <string name="installerx_notice_huge_app">This app is huge (&gt;150MB). With huge apps there\'s a chance (the bigger the app size, the higher) that installation will hang but app will still take up storage space that you won\'t be able to reclaim without using root or doing factory reset</string>
     <string name="installerx_android_uri_host_file_too_big">File is too big to copy and your system doesn\'t support reading SAF files without copying</string>
     <string name="installerx_thank_you_scoped_storage_very_cool">On Android 11 and up Split APK Toolkit requires storage permission to directly read files selected via system file picker due to scoped storage implementation making 0 sense. You can deny storage permission, but then Split APK Toolkit will have to copy selected files to parse them, Split APK Toolkit won\'t copy and parse large files.</string>
-    <string name="theme_sai">فاتح (Split APK Toolkit)</string>
+    <string name="theme_sat">فاتح (Split APK Toolkit)</string>
     <string name="theme_ruby">أحمر داكن</string>
     <string name="theme_rena">أحمر</string>
     <string name="theme_ukrrooter">أرجواني أخضر</string>
     <string name="theme_amoled">أموليد (أسود)</string>
     <string name="theme_pixel">بكسل (فاتح)</string>
-    <string name="theme_sai_fdroid">فاتح (Split APK Toolkit) (إف - درويد)</string>
+    <string name="theme_sat_fdroid">فاتح (Split APK Toolkit) (إف - درويد)</string>
     <string name="theme_dark">داكن</string>
     <string name="theme_gold">Gold</string>
     <string name="theme_rena_light">Rena Light</string>

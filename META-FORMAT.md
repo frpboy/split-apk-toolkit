@@ -1,13 +1,13 @@
 ## Overview
 Split APK Toolkit adds metadata to the `.apks` files it exports. This document describes that format.
 
-Meta information consists of 3 files - `icon.png`, `meta.sai_v1.json` and `meta.sai_v2.json`, they're located in the root directory of a .apks file (which is simply a renamed ZIP archive)
+New exports contain `icon.png`, `meta.sat_v1.json` and `meta.sat_v2.json` at the root of the `.apks` ZIP archive. Readers also recognize the legacy `meta.sai_v1.json` and `meta.sai_v2.json` names so existing backups can still be indexed and restored. Older applications that only recognize the legacy filenames may not recognize metadata in new exports.
 
 ## icon.png
 `icon.png` file is simply the icon of an app in PNG format, image size depends on device DPI and it doesn't has to be some exact size
 
-## meta.sai_v1.json
-`meta.sai_v1.json` is a text file with a JSON that contains some meta information about the app. It's named that way so it can easily be recognized and possibly updated later to v2 or something.
+## meta.sat_v1.json
+`meta.sat_v1.json` contains basic application metadata in JSON format.
 
 The JSON schema of the file is as follows (this isn't [a literal JSON](https://json-schema.org) schema though, since those are huge and this format is super simple), all elements are contained in the root element of the JSON:
 
@@ -34,8 +34,8 @@ Here's an example of meta JSON, it's probably even easier to understand than the
 }
 ```
 
-## meta.sai_v2.json
-`meta.sai_v2.json` is a JSON metadata file. The filename is retained for compatibility with existing exported archives; it includes split-APK status, minimum and target SDK versions, and backup components for managed backups.
+## meta.sat_v2.json
+`meta.sat_v2.json` includes split-APK status, minimum and target SDK versions, and backup components for managed backups.
 
 The JSON schema of the file is as follows (this isn't [a literal JSON](https://json-schema.org) schema though, since those are huge and this format is super simple), all elements are contained in the root element of the JSON:
 

@@ -4,7 +4,7 @@
     <style name="AppTheme.Light" parent="Theme.MaterialComponents.Light.NoActionBar">
         <item name="colorPrimary">@color/colorPureWhite</item>
         <item name="colorPrimaryDark">@color/colorPureWhite</item>
-        <item name="colorPrimaryLight">@color/colorPrimaryLightSai</item>
+        <item name="colorPrimaryLight">@color/colorPrimaryLightSat</item>
         <item name="colorAccent">@color/colorCoolBlue</item>
         <item name="android:windowBackground">@color/colorPureWhite</item>
         <item name="android:windowLightStatusBar">true</item>
@@ -13,12 +13,12 @@
         <item name="android:textColorSecondary">@color/colorFineGrey</item>
         <item name="android:statusBarColor">@color/colorPureWhite</item>
         <item name="alertDialogTheme">@style/AlertDialog.AppTheme.Light</item>
-        <item name="android:textViewStyle">@style/SAITextViewStyle</item>
-        <item name="filePickerDialogSelectButtonStyle">@style/SAIMaterialButton</item>
-        <item name="filePickerDialogCancelButtonStyle">@style/SAIMaterialButton.Outlined</item>
+        <item name="android:textViewStyle">@style/SATTextViewStyle</item>
+        <item name="filePickerDialogSelectButtonStyle">@style/SATMaterialButton</item>
+        <item name="filePickerDialogCancelButtonStyle">@style/SATMaterialButton.Outlined</item>
         <item name="colorControlActivated">?attr/colorAccent</item>
         <item name="android:colorControlActivated">?attr/colorAccent</item>
-        <item name="popupMenuStyle">@style/SAIPopupMenu.Light</item>
+        <item name="popupMenuStyle">@style/SATPopupMenu.Light</item>
         <item name="popupMenuBackgroundTint">?colorPrimaryLight</item>
     </style>
 
@@ -34,12 +34,12 @@
         <item name="android:textColorPrimary">@color/colorAlmostWhite</item>
         <item name="android:textColorSecondary">@color/colorAlmostWhite</item>
         <item name="alertDialogTheme">@style/AlertDialog.AppTheme.Dark</item>
-        <item name="android:textViewStyle">@style/SAITextViewStyle</item>
-        <item name="filePickerDialogSelectButtonStyle">@style/SAIMaterialButton</item>
-        <item name="filePickerDialogCancelButtonStyle">@style/SAIMaterialButton.Outlined</item>
+        <item name="android:textViewStyle">@style/SATTextViewStyle</item>
+        <item name="filePickerDialogSelectButtonStyle">@style/SATMaterialButton</item>
+        <item name="filePickerDialogCancelButtonStyle">@style/SATMaterialButton.Outlined</item>
         <item name="colorControlActivated">?attr/colorAccent</item>
         <item name="android:colorControlActivated">?attr/colorAccent</item>
-        <item name="popupMenuStyle">@style/SAIPopupMenu.Dark</item>
+        <item name="popupMenuStyle">@style/SATPopupMenu.Dark</item>
         <item name="popupMenuBackgroundTint">?colorPrimaryLight</item>
     </style>
 

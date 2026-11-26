@@ -14,7 +14,7 @@
 
     </FrameLayout>
 
-    <com.frpboy.sai.view.coolbar.Coolbar
+    <com.frpboy.sat.view.coolbar.Coolbar
         android:id="@+id/coolbar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

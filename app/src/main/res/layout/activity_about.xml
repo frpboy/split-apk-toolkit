@@ -60,13 +60,13 @@
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/button_about_licenses"
-                        style="@style/SAIMaterialButton"
+                        style="@style/SATMaterialButton"
                         android:layout_margin="8dp"
                         android:text="@string/about_licenses" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/button_about_donate"
-                        style="@style/SAIMaterialButton.Outlined"
+                        style="@style/SATMaterialButton.Outlined"
                         android:layout_margin="8dp"
                         android:text="@string/about_donate"
                         android:visibility="gone" />
@@ -84,21 +84,21 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/button_about_signature"
-                style="@style/SAIMaterialButton.Outlined"
+                style="@style/SATMaterialButton.Outlined"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/about_signature_title" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/button_about_eula"
-                style="@style/SAIMaterialButton.Outlined"
+                style="@style/SATMaterialButton.Outlined"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/about_eula" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/button_about_privacy_policy"
-                style="@style/SAIMaterialButton.Outlined"
+                style="@style/SATMaterialButton.Outlined"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/about_privacy" />

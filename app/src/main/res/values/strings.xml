@@ -336,13 +336,13 @@
     <string name="installerx_android_uri_host_file_too_big">File is too big to copy and your system doesn\'t support reading SAF files without copying</string>
     <string name="installerx_thank_you_scoped_storage_very_cool">On Android 11 and later, Split APK Toolkit needs storage permission to read files selected through the system picker directly. Without it, selected files must be copied for parsing; large files are not copied and parsed.</string>
 
-    <string name="theme_sai">Split APK Toolkit</string>
+    <string name="theme_sat">Split APK Toolkit</string>
     <string name="theme_ruby">Ruby</string>
     <string name="theme_rena">Rena</string>
     <string name="theme_ukrrooter">Ukrrooter</string>
     <string name="theme_amoled">Amoled</string>
     <string name="theme_pixel">Pixel</string>
-    <string name="theme_sai_fdroid">Split APK Toolkit (F-Droid)</string>
+    <string name="theme_sat_fdroid">Split APK Toolkit (F-Droid)</string>
     <string name="theme_dark">Dark</string>
     <string name="theme_gold">Gold</string>
     <string name="theme_rena_light">Rena Light</string>

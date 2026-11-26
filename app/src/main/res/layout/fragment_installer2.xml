@@ -7,7 +7,7 @@
     android:layout_gravity="center"
     android:orientation="vertical">
 
-    <com.frpboy.sai.view.coolbar.Coolbar
+    <com.frpboy.sat.view.coolbar.Coolbar
         android:id="@+id/coolbar_main"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -17,7 +17,7 @@
 
         <ImageButton
             android:id="@+id/ib_help"
-            style="@style/SAICoolbarImageButton"
+            style="@style/SATCoolbarImageButton"
             android:contentDescription="@string/help"
             app:coolbar_gravity="start"
             app:srcCompat="@drawable/ic_help"
@@ -25,11 +25,11 @@
 
         <ImageButton
             android:id="@+id/ib_toggle_theme"
-            style="@style/SAICoolbarImageButton"
+            style="@style/SATCoolbarImageButton"
             android:contentDescription="@string/installer_select_theme"
             android:rotation="30"
             app:srcCompat="@drawable/ic_dark_theme" />
-    </com.frpboy.sai.view.coolbar.Coolbar>
+    </com.frpboy.sat.view.coolbar.Coolbar>
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rv_installer_sessions"
@@ -60,7 +60,7 @@
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/button_install"
-        style="@style/SAIMaterialButton.ExtendedFab"
+        style="@style/SATMaterialButton.ExtendedFab"
         android:layout_alignParentBottom="true"
         android:layout_centerHorizontal="true"
         android:layout_marginBottom="8dp"

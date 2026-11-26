@@ -314,7 +314,7 @@ Split APK Toolkit е инсталатор на приложения, състо�
     <string name="installerx_split_config_dpi_for_base">%1$s (%2$d DPI) ресурси за базов APK файл</string>
     <string name="installerx_split_config_dpi_for_module">%1$s (%2$d DPI) ресурси за функция \"%3$s\"</string>
     <string name="installerx_category_unknown">Неизвестен</string>
-    <string name="installerx_category_unknown_desc">Безцелно разделени APK части, моля, отворете проблем в тема на Sai в GitHub и прикачете този APK или поне снимки на име на частите, ако възникне това. Препоръчваме да инсталирате тези части, освен ако не знаете точното им предназначение</string>
+    <string name="installerx_category_unknown_desc">Безцелно разделени APK части, моля, отворете проблем в тема на sat в GitHub и прикачете този APK или поне снимки на име на частите, ако възникне това. Препоръчваме да инсталирате тези части, освен ако не знаете точното им предназначение</string>
     <string name="installerx_default_mess_resolver_error_unknown_extension">Неизвестно файлово разширение: %s</string>
     <string name="installerx_dsas_meta_resolver_error_no_manifest">Андроид Manifest.xml не е намерен в APK файла</string>
     <string name="installerx_dsas_meta_resolver_error_dup_manifest_entry">Намери дублирано въвеждане на манифест в Android Manifest.xml</string>
@@ -332,13 +332,13 @@ Split APK Toolkit е инсталатор на приложения, състо�
     <string name="installerx_notice_huge_app">This app is huge (&gt;150MB). With huge apps there\'s a chance (the bigger the app size, the higher) that installation will hang but app will still take up storage space that you won\'t be able to reclaim without using root or doing factory reset</string>
     <string name="installerx_android_uri_host_file_too_big">Файлът е твърде голям за копиране и вашата система не поддържа четене на SAF файлове без копиране</string>
     <string name="installerx_thank_you_scoped_storage_very_cool">На Android 11 и по-нови, Split APK Toolkit изисква разрешение за съхранение за директно четени файлове, избрани чрез системния файлпикер. Може да откажете разрешение за съхранение, но тогава Split APK Toolkit ще трябва да анализира фйловете за копиране, Split APK Toolkit няма да копира и анализира големи файлове.</string>
-    <string name="theme_sai">Split APK Toolkit</string>
+    <string name="theme_sat">Split APK Toolkit</string>
     <string name="theme_ruby">Ruby</string>
     <string name="theme_rena">Rena</string>
     <string name="theme_ukrrooter">Ukrrooter</string>
     <string name="theme_amoled">Омлет (Amoled)</string>
     <string name="theme_pixel">Pixel</string>
-    <string name="theme_sai_fdroid">Split APK Toolkit (F-Droid)</string>
+    <string name="theme_sat_fdroid">Split APK Toolkit (F-Droid)</string>
     <string name="theme_dark">Тъмна</string>
     <string name="theme_gold">Злато</string>
     <string name="theme_rena_light">Рена Светлина</string>
