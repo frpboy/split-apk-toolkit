@@ -1,0 +1,2 @@
+rootProject.name = 'split-apk-toolkit'
+include ':app'

@@ -1,0 +1,17 @@
+name: Feature request
+description: Suggest an improvement to an existing workflow
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: Describe the task or limitation you are trying to address.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed improvement
+      description: Include any relevant Android version or device constraints.
+    validations:
+      required: true

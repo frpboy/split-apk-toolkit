@@ -1,0 +1,3 @@
+Split APK Toolkit installs and exports apps that consist of one or more APK files.
+
+Install packages through the standard Android installer, root access, or Shizuku. Select compatible split APKs and manage local APK backups for later restoration.

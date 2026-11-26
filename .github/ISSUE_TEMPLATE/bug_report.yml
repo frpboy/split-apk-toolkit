@@ -1,0 +1,22 @@
+name: Bug report
+description: Report an installer, backup, or app problem
+body:
+  - type: textarea
+    id: behavior
+    attributes:
+      label: What happened?
+      description: Include steps to reproduce and the expected result.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: App version and flavor, device, Android and ROM versions, installer backend, and archive format if relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: error
+    attributes:
+      label: Error or logs
+      description: Remove personal information. Share APKs only if you have permission.
