@@ -33,7 +33,7 @@ Build a debug APK with:
 
 The normal flavor also requires a Firebase configuration registered for `in.frpboy.sat`; it is not included here. The normal and F-Droid flavors share that application ID and cannot be installed side by side. Release signing is not configured in this repository; provide signing configuration outside version control before producing a distributable release. Before publishing, verify the existing legal URLs and F-Droid donation destination belong to this project, and configure the Play billing products for the new application ID.
 
-The exported archive metadata format is documented in [META-FORMAT.md](META-FORMAT.md). New exports use `meta.sat_*.json` metadata filenames.
+The exported archive metadata format is documented in [META-FORMAT.md](META-FORMAT.md). New exports use `meta.sat_v1.json` and `meta.sat_v2.json`; the backup index recognizes only these SAT metadata filenames.
 
 ## Architecture and integrations
 
