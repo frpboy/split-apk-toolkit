@@ -1,7 +1,7 @@
 ## Overview
 Split APK Toolkit adds metadata to the `.apks` files it exports. This document describes that format.
 
-New exports contain `icon.png`, `meta.sat_v1.json` and `meta.sat_v2.json` at the root of the `.apks` ZIP archive. Readers also recognize the legacy `meta.sai_v1.json` and `meta.sai_v2.json` names so existing backups can still be indexed and restored. Older applications that only recognize the legacy filenames may not recognize metadata in new exports.
+New exports contain `icon.png`, `meta.sat_v1.json` and `meta.sat_v2.json` at the root of the `.apks` ZIP archive. SAT readers recognize these metadata filenames when indexing and restoring backups.
 
 ## icon.png
 `icon.png` file is simply the icon of an app in PNG format, image size depends on device DPI and it doesn't has to be some exact size

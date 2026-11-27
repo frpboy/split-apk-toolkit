@@ -7,10 +7,10 @@ public final class ArchiveMetadataNames {
     private ArchiveMetadataNames() {}
 
     public static boolean isV1(String name) {
-        return V1.equals(name) || "meta.sai_v1.json".equals(name);
+        return V1.equals(name);
     }
 
     public static boolean isV2(String name) {
-        return V2.equals(name) || "meta.sai_v2.json".equals(name);
+        return V2.equals(name);
     }
 }
