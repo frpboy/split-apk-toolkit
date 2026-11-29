@@ -203,7 +203,7 @@
     <string name="settings_main_use_root_error">Unable to acquire root access</string>
     <string name="settings_main_sign_apks">Sign APKs</string>
     <string name="settings_main_sign_apks_summary">Sign APKs before installing</string>
-    <string name="settings_main_signing_key">Select APK signing key</string>
+    <string name="settings_main_signing_key" translatable="false">Select APK signing key</string>
     <string name="settings_main_signing_key_summary">Select a PKCS#8 key matching the bundled signing certificate. Keep it private.</string>
     <string name="settings_main_signing_key_missing">Select an accessible APK signing key in Settings before signing.</string>
     <string name="settings_main_extract_archives">Extract APKs from archives</string>
