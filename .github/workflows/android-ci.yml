@@ -58,7 +58,7 @@ jobs:
 
       - name: Run unit tests, lint, and F-Droid builds
         run: |
-          ./gradlew --no-daemon --stacktrace \
+          ./gradlew --no-daemon --stacktrace --info \
             clean \
             testFdroidDebugUnitTest \
             lintFdroidRelease \

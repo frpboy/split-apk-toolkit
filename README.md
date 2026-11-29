@@ -23,8 +23,9 @@ Backups contain APK files and metadata, not app data or OBB files. If backup fil
 ## Requirements and setup
 
 - Android API 21 or newer; the project compiles against Android API 29.
-- JDK 8, the checked-in Gradle 6.5 wrapper, and Android SDK Platform 29 with Build Tools 29.0.3.
-- Android Gradle Plugin 4.1.2; use the repository wrapper rather than a separately installed Gradle.
+- JDK 17 or newer for current Android SDK command-line tools such as `sdkmanager`.
+- JDK 8 for the checked-in Gradle 6.5 wrapper and Android Gradle Plugin 4.1.2 build.
+- Android SDK Platform 29 with Build Tools 29.0.3; use the repository wrapper rather than a separately installed Gradle.
 
 Build and test the F-Droid flavor:
 

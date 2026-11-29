@@ -5,12 +5,12 @@ import android.content.SharedPreferences;
 
 import androidx.annotation.StringRes;
 
-import com.frpboy.flexfilter.builtin.filter.singlechoice.SingleChoiceFilterConfig;
-import com.frpboy.flexfilter.builtin.filter.singlechoice.SingleChoiceFilterConfigOption;
-import com.frpboy.flexfilter.builtin.filter.sort.SortFilterConfig;
-import com.frpboy.flexfilter.builtin.filter.sort.SortFilterConfigOption;
-import com.frpboy.flexfilter.config.core.ComplexFilterConfig;
-import com.frpboy.flexfilter.config.core.FilterConfig;
+import com.aefyr.flexfilter.builtin.filter.singlechoice.SingleChoiceFilterConfig;
+import com.aefyr.flexfilter.builtin.filter.singlechoice.SingleChoiceFilterConfigOption;
+import com.aefyr.flexfilter.builtin.filter.sort.SortFilterConfig;
+import com.aefyr.flexfilter.builtin.filter.sort.SortFilterConfigOption;
+import com.aefyr.flexfilter.config.core.ComplexFilterConfig;
+import com.aefyr.flexfilter.config.core.FilterConfig;
 import com.frpboy.sat.R;
 
 import java.util.ArrayList;
