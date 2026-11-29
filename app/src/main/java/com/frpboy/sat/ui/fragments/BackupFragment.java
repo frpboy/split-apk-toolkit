@@ -22,9 +22,9 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.frpboy.flexfilter.builtin.DefaultFilterConfigViewHolderFactory;
-import com.frpboy.flexfilter.config.core.ComplexFilterConfig;
-import com.frpboy.flexfilter.ui.FilterDialog;
+import com.aefyr.flexfilter.builtin.DefaultFilterConfigViewHolderFactory;
+import com.aefyr.flexfilter.config.core.ComplexFilterConfig;
+import com.aefyr.flexfilter.ui.FilterDialog;
 import com.frpboy.sat.R;
 import com.frpboy.sat.adapters.BackupPackagesAdapter;
 import com.frpboy.sat.adapters.selection.Selection;
