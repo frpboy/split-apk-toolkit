@@ -1,5 +1,27 @@
 apply plugin: 'com.android.application'
 
+// Release signing remains optional for local/CI verification builds.
+// Keep the existing environment-variable names stable for developer setups.
+def releaseSigning = [
+    System.getenv('SAT_KEYSTORE_PATH'),
+    System.getenv('SAT_KEYSTORE_PASSWORD'),
+    System.getenv('SAT_KEY_ALIAS'),
+    System.getenv('SAT_KEY_PASSWORD')
+]
+def hasAnyReleaseSigningValue = releaseSigning.any {
+    it != null && !it.trim().isEmpty()
+}
+def hasCompleteReleaseSigning = releaseSigning.every {
+    it != null && !it.trim().isEmpty()
+}
+
+if (hasAnyReleaseSigningValue && !hasCompleteReleaseSigning) {
+    throw new GradleException('Set all four SAT_KEYSTORE_PATH, SAT_KEYSTORE_PASSWORD, SAT_KEY_ALIAS, and SAT_KEY_PASSWORD environment variables, or leave them all unset.')
+}
+if (hasCompleteReleaseSigning && !file(releaseSigning[0]).isFile()) {
+    throw new GradleException('SAT_KEYSTORE_PATH must point to an existing release keystore file.')
+}
+
 android {
     compileSdkVersion 29
     defaultConfig {
@@ -10,11 +32,7 @@ android {
         versionName "1.0.0"
     }
 
-    def releaseSigning = ['SAT_KEYSTORE_PATH', 'SAT_KEYSTORE_PASSWORD', 'SAT_KEY_ALIAS', 'SAT_KEY_PASSWORD'].collect { System.getenv(it) }
-    if (releaseSigning.any { it } && !releaseSigning.every { it }) {
-        throw new GradleException('Set all four SAT signing environment variables or leave them all unset.')
-    }
-    if (releaseSigning.every { it }) {
+    if (hasCompleteReleaseSigning) {
         signingConfigs {
             release {
                 storeFile file(releaseSigning[0])
@@ -27,8 +45,10 @@ android {
 
     buildTypes {
         release {
+            debuggable false
             minifyEnabled false
-            if (releaseSigning.every { it }) {
+            shrinkResources false
+            if (hasCompleteReleaseSigning) {
                 signingConfig signingConfigs.release
             }
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
@@ -56,7 +76,6 @@ android {
         sourceCompatibility = '1.8'
         targetCompatibility = '1.8'
     }
-
 }
 
 dependencies {
@@ -81,6 +100,8 @@ dependencies {
     def room_version = "2.2.6"
     implementation "androidx.room:room-runtime:$room_version"
     annotationProcessor "androidx.room:room-compiler:$room_version"
+
+    testImplementation 'junit:junit:4.13.2'
 
     //Google services
     normalImplementation 'com.google.firebase:firebase-analytics:18.0.2'

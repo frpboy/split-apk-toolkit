@@ -1,0 +1,88 @@
+name: Android build verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-android:
+    name: Verify F-Droid flavor
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 8
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '8'
+          cache: gradle
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK packages
+        run: |
+          yes | sdkmanager --licenses
+          sdkmanager "platform-tools" "platforms;android-29" "build-tools;29.0.3"
+
+      - name: Make Gradle wrapper executable
+        run: chmod +x ./gradlew
+
+      - name: Run unit tests, lint, and F-Droid builds
+        run: >-
+          ./gradlew --no-daemon --stacktrace
+          clean
+          testFdroidDebugUnitTest
+          lintFdroidRelease
+          assembleFdroidDebug
+          assembleFdroidRelease
+          bundleFdroidRelease
+
+      - name: Stage unsigned verification artifacts and checksums
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p release/apk release/aab
+
+          mapfile -t debug_apks < <(find app/build/outputs/apk/fdroid/debug -maxdepth 1 -type f -name '*.apk' | sort)
+          mapfile -t release_apks < <(find app/build/outputs/apk/fdroid/release -maxdepth 1 -type f -name '*.apk' | sort)
+          mapfile -t release_aabs < <(find app/build/outputs/bundle/fdroidRelease -maxdepth 1 -type f -name '*.aab' | sort)
+
+          test "${#debug_apks[@]}" -eq 1
+          test "${#release_apks[@]}" -eq 1
+          test "${#release_aabs[@]}" -eq 1
+
+          cp "${debug_apks[0]}" release/apk/split-apk-toolkit-1.0.0-debug.apk
+          cp "${release_apks[0]}" release/apk/split-apk-toolkit-1.0.0-unsigned.apk
+          cp "${release_aabs[0]}" release/aab/split-apk-toolkit-1.0.0-unsigned.aab
+
+          cat > release/README.md <<EOF
+          # Split APK Toolkit 1.0.0 verification artifacts
+
+          - Application ID: `in.frpboy.sat`
+          - Version name: `1.0.0`
+          - Version code: `1`
+          - Flavor: `fdroid`
+          - Release APK/AAB: unsigned verification outputs
+          - Source commit: `${GITHUB_SHA}`
+
+          These workflow artifacts are not signed for distribution. Verify signing, installation, launch, and Google Play version-code eligibility separately. This workflow does not publish a GitHub Release or deploy to Google Play.
+          EOF
+
+          sha256sum release/apk/*.apk release/aab/*.aab > release/checksums.txt
+
+      - name: Upload build verification artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: split-apk-toolkit-1.0.0-verification
+          path: release/
+          if-no-files-found: error
+          retention-days: 14

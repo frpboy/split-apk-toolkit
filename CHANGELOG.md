@@ -3,6 +3,9 @@
 ## 1.0.0
 
 - Establish the Split APK Toolkit source version baseline at version code 1.
-- Allow release signing through environment variables; signing and release artifacts still require verification.
+- Preserve the existing application ID, product flavors, Java 8 compatibility, and Android SDK levels.
+- Add optional release signing through the existing SAT environment-variable names, with partial-configuration and keystore-path validation.
+- Convert the existing SAT archive metadata checks into discoverable JUnit tests.
+- Add reproducible release instructions, an explicit version-code policy, and pull-request Android build verification.
 
-Version codes must increase for every release. Check the existing Google Play history for `in.frpboy.sat` before publishing: the local baseline does not reset previously uploaded version codes.
+This entry records the source baseline and build configuration. It is not evidence that a signed APK/AAB has been built, device-tested, or published.
