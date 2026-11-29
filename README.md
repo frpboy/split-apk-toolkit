@@ -31,7 +31,18 @@ Build a debug APK with:
 .\gradlew.bat assembleFdroidDebug
 ```
 
-The normal flavor also requires a Firebase configuration registered for `in.frpboy.sat`; it is not included here. The normal and F-Droid flavors share that application ID and cannot be installed side by side. Release signing is not configured in this repository; provide signing configuration outside version control before producing a distributable release. Before publishing, verify the existing legal URLs and F-Droid donation destination belong to this project, and configure the Play billing products for the new application ID.
+The source baseline is version `1.0.0` (version code `1`). Increment the integer version code for every release, independently of semantic version changes. This reset does not reset Google Play history: before uploading, confirm that the code is greater than every code previously uploaded for `in.frpboy.sat`.
+
+For the F-Droid flavor, build the release APK and bundle with:
+
+```powershell
+.\gradlew.bat assembleFdroidRelease
+.\gradlew.bat bundleFdroidRelease
+```
+
+Use a compatible JDK 8, Gradle wrapper, Android SDK platform 29 and compatible build tools. For release signing, supply all four environment variables `SAT_KEYSTORE_PATH`, `SAT_KEYSTORE_PASSWORD`, `SAT_KEY_ALIAS`, and `SAT_KEY_PASSWORD` securely outside the repository. The keystore path must be absolute or relative to the app module. Without these variables, release output is unsigned and is not distributable. Do not use a debug key or the APK re-signing key as a release identity. Never commit credentials or a private keystore.
+
+The normal flavor also requires a Firebase configuration registered for `in.frpboy.sat`; it is not included here. The normal and F-Droid flavors share that application ID and cannot be installed side by side. Before publishing, verify the existing legal URLs and F-Droid donation destination belong to this project, and configure the Play billing products for the new application ID. Release builds and signing have not been verified in this environment.
 
 The exported archive metadata format is documented in [META-FORMAT.md](META-FORMAT.md). New exports use `meta.sat_*.json` metadata filenames.
 
@@ -52,7 +63,7 @@ The optional **Sign APKs** setting uses a PKCS#8 key selected through **Select A
 
 ## Development
 
-Read [the contributing guide](CONTRIBUTING.md). Keep installer, backup, and archive behavior intact when making changes. The repository has a stale-issue workflow and project-specific issue and pull request templates, but no build CI.
+Read [the contributing guide](CONTRIBUTING.md) and [release instructions](RELEASING.md). Keep installer, backup, and archive behavior intact when making changes. The repository has a stale-issue workflow and project-specific issue and pull request templates, but no build CI.
 
 ## Screenshots
 

@@ -6,13 +6,31 @@ android {
         applicationId "in.frpboy.sat"
         minSdkVersion 21
         targetSdkVersion 29
-        versionCode 60
-        versionName "4.5"
+        versionCode 1
+        versionName "1.0.0"
+    }
+
+    def releaseSigning = ['SAT_KEYSTORE_PATH', 'SAT_KEYSTORE_PASSWORD', 'SAT_KEY_ALIAS', 'SAT_KEY_PASSWORD'].collect { System.getenv(it) }
+    if (releaseSigning.any { it } && !releaseSigning.every { it }) {
+        throw new GradleException('Set all four SAT signing environment variables or leave them all unset.')
+    }
+    if (releaseSigning.every { it }) {
+        signingConfigs {
+            release {
+                storeFile file(releaseSigning[0])
+                storePassword releaseSigning[1]
+                keyAlias releaseSigning[2]
+                keyPassword releaseSigning[3]
+            }
+        }
     }
 
     buildTypes {
         release {
             minifyEnabled false
+            if (releaseSigning.every { it }) {
+                signingConfig signingConfigs.release
+            }
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
     }
