@@ -8,3 +8,4 @@
 .externalNativeBuild
 /app/src/main/assets/testkey.pk8
 /local-secrets/
+/release/

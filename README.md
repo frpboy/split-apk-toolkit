@@ -23,26 +23,24 @@ Backups contain APK files and metadata, not app data or OBB files. If backup fil
 ## Requirements and setup
 
 - Android API 21 or newer; the project compiles against Android API 29.
-- JDK 8-compatible toolchain and the Android SDK configured for Gradle.
+- JDK 8, the checked-in Gradle 6.5 wrapper, and Android SDK Platform 29 with Build Tools 29.0.3.
+- Android Gradle Plugin 4.1.2; use the repository wrapper rather than a separately installed Gradle.
 
-Build a debug APK with:
-
-```powershell
-.\gradlew.bat assembleFdroidDebug
-```
-
-The source baseline is version `1.0.0` (version code `1`). Increment the integer version code for every release, independently of semantic version changes. This reset does not reset Google Play history: before uploading, confirm that the code is greater than every code previously uploaded for `in.frpboy.sat`.
-
-For the F-Droid flavor, build the release APK and bundle with:
+Build and test the F-Droid flavor:
 
 ```powershell
-.\gradlew.bat assembleFdroidRelease
-.\gradlew.bat bundleFdroidRelease
+.\gradlew.bat clean
+.\gradlew.bat testFdroidDebugUnitTest lintFdroidRelease
+.\gradlew.bat assembleFdroidDebug assembleFdroidRelease bundleFdroidRelease
 ```
 
-Use a compatible JDK 8, Gradle wrapper, Android SDK platform 29 and compatible build tools. For release signing, supply all four environment variables `SAT_KEYSTORE_PATH`, `SAT_KEYSTORE_PASSWORD`, `SAT_KEY_ALIAS`, and `SAT_KEY_PASSWORD` securely outside the repository. The keystore path must be absolute or relative to the app module. Without these variables, release output is unsigned and is not distributable. Do not use a debug key or the APK re-signing key as a release identity. Never commit credentials or a private keystore.
+The repository source baseline is version `1.0.0` / version code `1`. Increment the integer version code by exactly one for every subsequent release, regardless of semantic-version changes. See [VERSIONING.md](VERSIONING.md) for the release sequence. Resetting the source baseline does not reset Google Play's history: before uploading, confirm that the code is greater than every code previously uploaded for `in.frpboy.sat`.
 
-The normal flavor also requires a Firebase configuration registered for `in.frpboy.sat`; it is not included here. The normal and F-Droid flavors share that application ID and cannot be installed side by side. Before publishing, verify the existing legal URLs and F-Droid donation destination belong to this project, and configure the Play billing products for the new application ID. Release builds and signing have not been verified in this environment.
+The existing `fdroid` and `normal` flavors share application ID `in.frpboy.sat` and cannot be installed side by side. The F-Droid flavor is the reproducible local/CI verification variant when Firebase configuration is unavailable. The normal flavor additionally requires a valid `app/google-services.json` registered for this application ID; that file is intentionally not committed.
+
+Release signing uses the existing `SAT_KEYSTORE_PATH`, `SAT_KEYSTORE_PASSWORD`, `SAT_KEY_ALIAS`, and `SAT_KEY_PASSWORD` environment variables. Set all four securely outside version control. With all four unset, release builds are unsigned for local verification; partial configuration or a missing keystore is rejected. Never use the in-app APK-signing key as the application release keystore. See [RELEASING.md](RELEASING.md) for the full procedure.
+
+Before publishing, verify the existing legal URLs and F-Droid donation destination belong to this project, and configure the Play billing products for the new application ID.
 
 The exported archive metadata format is documented in [META-FORMAT.md](META-FORMAT.md). New exports use `meta.sat_v1.json` and `meta.sat_v2.json`; the backup index recognizes only these SAT metadata filenames.
 
@@ -59,11 +57,11 @@ The optional **Sign APKs** setting uses a PKCS#8 key selected through **Select A
 - Android treats `in.frpboy.sat` as a separate app from builds using a previous application ID; it cannot update them in place.
 - Root and Shizuku installation require the relevant device-side setup.
 - Archive compatibility depends on the archive contents and the device configuration.
-- Device, emulator, and signed-release verification are not represented by this source tree.
+- Device, emulator, and signed-release verification are not represented by the source tree until those checks have actually been run.
 
 ## Development
 
-Read [the contributing guide](CONTRIBUTING.md) and [release instructions](RELEASING.md). Keep installer, backup, and archive behavior intact when making changes. The repository has a stale-issue workflow and project-specific issue and pull request templates, but no build CI.
+Read [the contributing guide](CONTRIBUTING.md) and [release instructions](RELEASING.md). GitHub Actions runs F-Droid flavor unit tests, lint, and debug/release APK plus AAB build verification for pull requests and pushes to `main`. Workflow artifacts are unsigned verification outputs only; the workflow does not publish GitHub Releases or deploy to Google Play.
 
 ## Screenshots
 
