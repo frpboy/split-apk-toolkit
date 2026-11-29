@@ -6,7 +6,7 @@ import android.util.Log;
 
 import androidx.annotation.Nullable;
 
-import com.aefyr.pseudoapksigner.PseudoApkSigner;
+import com.frpboy.pseudoapksigner.PseudoApkSigner;
 import com.frpboy.sat.R;
 import com.frpboy.sat.utils.IOUtils;
 import com.frpboy.sat.utils.PreferencesHelper;

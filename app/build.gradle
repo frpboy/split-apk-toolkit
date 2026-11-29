@@ -99,7 +99,6 @@ dependencies {
         // current 3.0.0 artifact under its relocated group ID instead.
         exclude group: 'com.google.android', module: 'flexbox'
     }
-    implementation 'com.github.aefyr:pseudoapksigner:1.6'
 
     def room_version = "2.2.6"
     implementation "androidx.room:room-runtime:$room_version"
@@ -113,9 +112,9 @@ dependencies {
     normalImplementation 'com.android.billingclient:billing:3.0.2'
 
     //Shizuku/Sui
-    def shizuku_version = '11.0.1'
-    implementation "rikka.shizuku:api:$shizuku_version"
-    implementation "rikka.shizuku:provider:$shizuku_version"
+    def shizuku_version = '11.0.3'
+    implementation "dev.rikka.shizuku:api:$shizuku_version"
+    implementation "dev.rikka.shizuku:provider:$shizuku_version"
 
     debugImplementation 'com.squareup.leakcanary:leakcanary-android:2.3'
 }

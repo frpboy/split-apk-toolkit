@@ -25,14 +25,6 @@ allprojects {
         mavenCentral()
         jcenter()
         maven { url "https://jitpack.io" }
-        // Shizuku 11.0.1 is hosted in SciJava's public Maven repository.
-        // Restrict this repository to the existing Shizuku group.
-        maven {
-            url 'https://maven.scijava.org/content/repositories/public/'
-            content {
-                includeGroup "rikka.shizuku"
-            }
-        }
     }
 }
 
