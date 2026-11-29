@@ -44,7 +44,7 @@ Use a compatible JDK 8, Gradle wrapper, Android SDK platform 29 and compatible b
 
 The normal flavor also requires a Firebase configuration registered for `in.frpboy.sat`; it is not included here. The normal and F-Droid flavors share that application ID and cannot be installed side by side. Before publishing, verify the existing legal URLs and F-Droid donation destination belong to this project, and configure the Play billing products for the new application ID. Release builds and signing have not been verified in this environment.
 
-The exported archive metadata format is documented in [META-FORMAT.md](META-FORMAT.md). New exports use `meta.sat_*.json` metadata filenames.
+The exported archive metadata format is documented in [META-FORMAT.md](META-FORMAT.md). New exports use `meta.sat_v1.json` and `meta.sat_v2.json`; the backup index recognizes only these SAT metadata filenames.
 
 ## Architecture and integrations
 
