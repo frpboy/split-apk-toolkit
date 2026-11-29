@@ -203,9 +203,9 @@
     <string name="settings_main_use_root_error">Unable to acquire root access</string>
     <string name="settings_main_sign_apks">Sign APKs</string>
     <string name="settings_main_sign_apks_summary">Sign APKs before installing</string>
-    <string name="settings_main_signing_key">Select APK signing key</string>
-    <string name="settings_main_signing_key_summary">Select a PKCS#8 key matching the bundled signing certificate. Keep it private.</string>
-    <string name="settings_main_signing_key_missing">Select an accessible APK signing key in Settings before signing.</string>
+    <string name="settings_main_signing_key" translatable="false">Select APK signing key</string>
+    <string name="settings_main_signing_key_summary" translatable="false">Select a PKCS#8 key matching the bundled signing certificate. Keep it private.</string>
+    <string name="settings_main_signing_key_missing" translatable="false">Select an accessible APK signing key in Settings before signing.</string>
     <string name="settings_main_extract_archives">Extract APKs from archives</string>
     <string name="settings_main_extract_archives_summary">Extract APK files from .zip/.apks archives into temporary files before installing them. If disabled, Split APK Toolkit installs APKs directly from archives without temporary files. Not recommended to enable.</string>
     <string name="settings_main_use_zipfile">Use ZipFile API</string>
@@ -355,7 +355,7 @@
     <string name="auto_theme_selection_hint">Tap to change</string>
 
     <string name="about_author">Developed by FRPBOY</string>
-    <string name="about_signature_title">Personal signature</string>
+    <string name="about_signature_title" translatable="false">Personal signature</string>
     <string name="about_signature" translatable="false">K4NN4N</string>
     <string name="about_source">GitHub</string>
     <string name="about_donate">Donate</string>

@@ -2,7 +2,9 @@
 
 ## Toolchain
 
-Use the repository's checked-in Gradle wrapper with JDK 8. The project currently uses:
+Use JDK 17 or newer for current Android SDK command-line tools such as `sdkmanager`. Switch to JDK 8 for this repository's checked-in Gradle wrapper and Android Gradle Plugin build. The workflow deliberately performs SDK provisioning under JDK 17, then changes to JDK 8 before invoking Gradle.
+
+The project currently uses:
 
 - Gradle wrapper: 6.5
 - Android Gradle Plugin: 4.1.2
@@ -11,7 +13,7 @@ Use the repository's checked-in Gradle wrapper with JDK 8. The project currently
 - Minimum SDK: 21
 - Java source and target compatibility: 1.8
 
-Install Android SDK Platform 29, Platform Tools, and Build Tools 29.0.3. Configure the SDK through `ANDROID_SDK_ROOT` (or `ANDROID_HOME`) or an untracked `local.properties`. Do not upgrade the toolchain as part of a version-only release without a separate compatibility review.
+Install Android SDK Platform 29, Platform Tools, and Build Tools 29.0.3 using `sdkmanager` under JDK 17 or newer. Configure the SDK through `ANDROID_SDK_ROOT` (or `ANDROID_HOME`) or an untracked `local.properties`. After SDK setup, select JDK 8 for Gradle 6.5 / AGP 4.1.2. Do not upgrade the toolchain as part of a version-only release without a separate compatibility review.
 
 ## Flavors and application identity
 

@@ -23,8 +23,9 @@ Backups contain APK files and metadata, not app data or OBB files. If backup fil
 ## Requirements and setup
 
 - Android API 21 or newer; the project compiles against Android API 29.
-- JDK 8, the checked-in Gradle 6.5 wrapper, and Android SDK Platform 29 with Build Tools 29.0.3.
-- Android Gradle Plugin 4.1.2; use the repository wrapper rather than a separately installed Gradle.
+- JDK 17 or newer for current Android SDK command-line tools such as `sdkmanager`.
+- JDK 8 for the checked-in Gradle 6.5 wrapper and Android Gradle Plugin 4.1.2 build.
+- Android SDK Platform 29 with Build Tools 29.0.3; use the repository wrapper rather than a separately installed Gradle.
 
 Build and test the F-Droid flavor:
 
@@ -61,7 +62,7 @@ The optional **Sign APKs** setting uses a PKCS#8 key selected through **Select A
 
 ## Development
 
-Read [the contributing guide](CONTRIBUTING.md) and [release instructions](RELEASING.md). GitHub Actions runs F-Droid flavor unit tests, lint, and debug/release APK plus AAB build verification for pull requests and pushes to `main`. Workflow artifacts are unsigned verification outputs only; the workflow does not publish GitHub Releases or deploy to Google Play.
+Read [the contributing guide](CONTRIBUTING.md), [release instructions](RELEASING.md), and the [logo redesign plan](docs/branding/LOGO-REDESIGN-PLAN.md). GitHub Actions runs the F-Droid flavor unit tests, lint, and debug/release APK plus AAB build verification for pull requests and pushes to `main`. SDK setup runs under JDK 17; the Gradle build then uses JDK 8 for the existing Gradle 6.5 / AGP 4.1.2 toolchain. Workflow artifacts are unsigned verification outputs only; the workflow does not publish GitHub Releases or deploy to Google Play.
 
 ## Screenshots
 

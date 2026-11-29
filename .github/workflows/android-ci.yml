@@ -16,35 +16,55 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
-      - name: Set up JDK 8
-        uses: actions/setup-java@v4
+      # Current Android command-line tools (sdkmanager) require JDK 17+.
+      # Keep SDK provisioning under JDK 17, then switch to the legacy JDK
+      # supported by this repository's Gradle 6.5 / AGP 4.1.2 toolchain.
+      - name: Set up JDK 17 for Android SDK tooling
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
-          java-version: '8'
-          cache: gradle
+          java-version: '17'
+
+      - name: Verify SDK tooling Java runtime
+        run: java -version
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          # The action's legacy default includes the retired "tools" package.
+          packages: platform-tools
 
       - name: Install Android SDK packages
         run: |
           yes | sdkmanager --licenses
           sdkmanager "platform-tools" "platforms;android-29" "build-tools;29.0.3"
 
+      # Gradle 6.5 / Android Gradle Plugin 4.1.2 uses the project's JDK 8
+      # baseline. This must be after every sdkmanager invocation.
+      - name: Set up JDK 8 for Gradle build
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '8'
+          cache: gradle
+
+      - name: Verify Gradle Java runtime
+        run: java -version
+
       - name: Make Gradle wrapper executable
         run: chmod +x ./gradlew
 
       - name: Run unit tests, lint, and F-Droid builds
-        run: >-
-          ./gradlew --no-daemon --stacktrace
-          clean
-          testFdroidDebugUnitTest
-          lintFdroidRelease
-          assembleFdroidDebug
-          assembleFdroidRelease
-          bundleFdroidRelease
+        run: |
+          ./gradlew --no-daemon --stacktrace --info \
+            clean \
+            testFdroidDebugUnitTest \
+            lintFdroidRelease \
+            assembleFdroidDebug \
+            assembleFdroidRelease \
+            bundleFdroidRelease
 
       - name: Stage unsigned verification artifacts and checksums
         shell: bash
@@ -64,7 +84,9 @@ jobs:
           cp "${release_apks[0]}" release/apk/split-apk-toolkit-1.0.0-unsigned.apk
           cp "${release_aabs[0]}" release/aab/split-apk-toolkit-1.0.0-unsigned.aab
 
-          cat > release/README.md <<EOF
+          # A quoted heredoc prevents shell command substitution from
+          # interpreting Markdown backticks in this generated document.
+          cat > release/README.md <<'EOF'
           # Split APK Toolkit 1.0.0 verification artifacts
 
           - Application ID: `in.frpboy.sat`
@@ -72,12 +94,13 @@ jobs:
           - Version code: `1`
           - Flavor: `fdroid`
           - Release APK/AAB: unsigned verification outputs
-          - Source commit: `${GITHUB_SHA}`
+          - Source commit: `__GITHUB_SHA__`
 
           These workflow artifacts are not signed for distribution. Verify signing, installation, launch, and Google Play version-code eligibility separately. This workflow does not publish a GitHub Release or deploy to Google Play.
           EOF
+          sed -i "s/__GITHUB_SHA__/${GITHUB_SHA}/" release/README.md
 
-          sha256sum release/apk/*.apk release/aab/*.aab > release/checksums.txt
+          (cd release && sha256sum apk/*.apk aab/*.aab > checksums.txt)
 
       - name: Upload build verification artifacts
         uses: actions/upload-artifact@v4
