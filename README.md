@@ -61,7 +61,7 @@ The optional **Sign APKs** setting uses a PKCS#8 key selected through **Select A
 
 ## Development
 
-Read [the contributing guide](CONTRIBUTING.md) and [release instructions](RELEASING.md). GitHub Actions runs F-Droid flavor unit tests, lint, and debug/release APK plus AAB build verification for pull requests and pushes to `main`. Workflow artifacts are unsigned verification outputs only; the workflow does not publish GitHub Releases or deploy to Google Play.
+Read [the contributing guide](CONTRIBUTING.md), [release instructions](RELEASING.md), and the [logo redesign plan](docs/branding/LOGO-REDESIGN-PLAN.md). GitHub Actions runs the F-Droid flavor unit tests, lint, and debug/release APK plus AAB build verification for pull requests and pushes to `main`. SDK setup runs under JDK 17; the Gradle build then uses JDK 8 for the existing Gradle 6.5 / AGP 4.1.2 toolchain. Workflow artifacts are unsigned verification outputs only; the workflow does not publish GitHub Releases or deploy to Google Play.
 
 ## Screenshots
 
